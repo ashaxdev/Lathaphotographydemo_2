@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Latha Photography – Premium luxury photography studio in Ambur. Baby shoots, events, portraits crafted with artistry and soul.">
+<meta name="keywords" content="Latha Photography, baby photoshoot, event photography, portrait photographer, Ambur photography studio">
+<meta name="author" content="Latha Photography">
+<meta property="og:title" content="Latha Photography | Premium Studio">
+<meta property="og:description" content="Where every frame is a masterpiece. Baby shoots, events & portraits in Ambur.">
+<meta property="og:type" content="website">
+<title>Latha Photography | Luxury Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --ice: #f0f7ff;
+    --sky: #dbeeff;
+    --blue-soft: #b8d9f8;
+    --blue-mid: #6aafec;
+    --blue-deep: #2a7abf;
+    --blue-ink: #0d3a5c;
+    --gold: #c9a96e;
+    --text: #1a2e3b;
+    --text-light: #5a7a8a;
+    --glass: rgba(255,255,255,0.55);
+    --glass-border: rgba(180,215,255,0.45);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--blue-deep);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .1s, width .25s, height .25s, background .25s;
+  }
+  .cursor-ring {
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--blue-mid);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .18s ease, width .3s, height .3s, border-color .3s;
+  }
+  body:has(a:hover) .cursor { transform: translate(-50%,-50%) scale(2); background: var(--gold); }
+  body:has(a:hover) .cursor-ring { width: 60px; height: 60px; border-color: var(--gold); }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    opacity: .4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: padding .4s;
+  }
+  nav.scrolled { padding: .9rem 4rem; }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; letter-spacing: .12em;
+    color: var(--blue-ink); text-decoration: none;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .nav-logo span { color: var(--blue-mid); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: .78rem; font-weight: 400; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--text-light);
+    text-decoration: none; position: relative; transition: color .3s;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px;
+    background: var(--blue-mid); transition: width .35s;
+  }
+  .nav-links a:hover { color: var(--blue-deep); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--blue-deep); color: #fff;
+    padding: .55rem 1.6rem; border-radius: 2rem;
+    font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+    text-decoration: none; transition: background .3s, transform .2s;
+  }
+  .nav-cta:hover { background: var(--blue-ink); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--blue-ink); transition: .3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #eaf4ff 0%, #f8fbff 40%, #dbeeff 100%);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; position: relative; overflow: hidden;
+    padding-top: 80px;
+  }
+
+  /* floating orbs */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(70px); opacity: .45; pointer-events: none;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .orb1 { width:520px; height:520px; background:#b8d9f8; top:-120px; right:-100px; animation-delay:0s; }
+  .orb2 { width:350px; height:350px; background:#dbeeff; bottom:-80px; left:-60px; animation-delay:-5s; }
+  .orb3 { width:200px; height:200px; background:#6aafec; top:40%; right:30%; opacity:.2; animation-delay:-8s; }
+
+  @keyframes drift { from{transform:translate(0,0) scale(1);} to{transform:translate(30px,20px) scale(1.06);} }
+
+  .hero-text {
+    padding: 0 4rem 0 6rem; z-index:2; position: relative;
+  }
+  .hero-eyebrow {
+    font-size: .72rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--blue-mid); font-weight: 400;
+    display: flex; align-items: center; gap: .8rem; margin-bottom: 1.4rem;
+    opacity: 0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-eyebrow::before {
+    content:''; display:block; width:40px; height:1px; background: var(--blue-mid);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 6vw, 6rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--blue-ink);
+    opacity: 0; animation: fadeUp .9s .5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--blue-mid); }
+
+  .hero-sub {
+    margin-top: 1.6rem; max-width: 420px;
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: var(--text-light);
+    opacity: 0; animation: fadeUp .9s .7s forwards;
+  }
+
+  .hero-actions {
+    margin-top: 2.8rem; display: flex; gap: 1.2rem; align-items: center;
+    opacity: 0; animation: fadeUp .9s .9s forwards;
+  }
+  .btn-primary {
+    background: var(--blue-deep); color: #fff;
+    padding: .9rem 2.4rem; border-radius: 3rem;
+    font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
+    text-decoration: none; transition: all .3s; position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+    transform: translateX(-100%); transition: .5s;
+  }
+  .btn-primary:hover { background: var(--blue-ink); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(42,122,191,.3); }
+  .btn-primary:hover::before { transform: translateX(100%); }
+
+  .btn-outline {
+    font-size: .82rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--blue-deep); text-decoration: none;
+    display: flex; align-items: center; gap: .5rem; transition: gap .3s;
+  }
+  .btn-outline svg { transition: transform .3s; }
+  .btn-outline:hover { gap: .9rem; }
+  .btn-outline:hover svg { transform: translateX(4px); }
+
+  .hero-visual {
+    position: relative; z-index: 2; padding: 4rem 4rem 4rem 2rem;
+    display: flex; justify-content: center;
+    opacity: 0; animation: fadeRight .9s .6s forwards;
+  }
+
+  .hero-frame {
+    width: 420px; height: 540px;
+    border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+    background: linear-gradient(135deg, #b8d9f8, #6aafec 60%, #2a7abf);
+    position: relative; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(42,122,191,.25), 0 0 0 1.5px rgba(255,255,255,.7);
+    animation: morphBlob 10s ease-in-out infinite;
+  }
+  @keyframes morphBlob {
+    0%,100% { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
+    33% { border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%; }
+    66% { border-radius: 55% 45% 60% 40% / 40% 60% 40% 60%; }
+  }
+
+  .hero-frame-inner {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80') center/cover;
+    mix-blend-mode: luminosity; opacity: .7;
+  }
+  .hero-frame-glass {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(180,220,255,.3) 0%, rgba(42,122,191,.15) 100%);
+  }
+
+  .hero-badge {
+    position: absolute; bottom: 40px; left: -30px;
+    background: var(--white); border-radius: 18px;
+    padding: 1rem 1.4rem; box-shadow: 0 8px 32px rgba(42,122,191,.2);
+    border: 1px solid var(--glass-border); backdrop-filter: blur(12px);
+    display: flex; align-items: center; gap: .8rem;
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .badge-icon { font-size: 1.6rem; }
+  .badge-label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-light); }
+  .badge-value { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--blue-ink); }
+
+  .hero-badge2 {
+    position: absolute; top: 60px; right: -20px;
+    background: var(--blue-deep); color: #fff;
+    border-radius: 16px; padding: .8rem 1.2rem;
+    text-align: center; box-shadow: 0 8px 28px rgba(42,122,191,.35);
+    animation: float 5s ease-in-out infinite; animation-delay: -2.5s;
+  }
+  .badge2-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; line-height: 1; }
+  .badge2-text { font-size: .65rem; letter-spacing: .12em; opacity: .8; }
+
+  /* scrolling ticker */
+  .ticker-wrap {
+    overflow: hidden; background: var(--blue-ink);
+    padding: .75rem 0; white-space: nowrap;
+  }
+  .ticker {
+    display: inline-flex; gap: 3rem;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker span {
+    font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+    color: rgba(255,255,255,.7); display: flex; align-items: center; gap: 1rem;
+  }
+  .ticker span::after { content:'◆'; font-size:.5rem; color: var(--blue-mid); }
+  @keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 6rem;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+    align-items: center; background: var(--white);
+    position: relative; overflow: hidden;
+  }
+  #about::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, var(--blue-soft), transparent);
+  }
+
+  .about-images {
+    position: relative; height: 560px;
+  }
+  .about-img {
+    position: absolute; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(42,122,191,.18);
+  }
+  .about-img img { width:100%; height:100%; object-fit:cover; display:block; transition: transform .6s; }
+  .about-img:hover img { transform: scale(1.04); }
+  .about-img1 { width: 65%; height: 70%; top: 0; left: 0; }
+  .about-img2 { width: 55%; height: 60%; bottom: 0; right: 0; border: 3px solid var(--white); }
+  .about-img3 {
+    width: 130px; height: 130px; border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    border: 4px solid var(--white);
+    box-shadow: 0 0 0 8px rgba(180,215,255,.5);
+    z-index: 3;
+  }
+
+  .about-content { max-width: 520px; }
+  .section-eyebrow {
+    font-size: .7rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--blue-mid); display: flex; align-items: center; gap: .8rem;
+    margin-bottom: 1.2rem;
+  }
+  .section-eyebrow::before { content:''; width:30px; height:1px; background:var(--blue-mid); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300; line-height: 1.1; color: var(--blue-ink); margin-bottom: 1.5rem;
+  }
+  .section-title em { color: var(--blue-mid); font-style: italic; }
+
+  .about-text { font-weight: 300; line-height: 1.9; color: var(--text-light); margin-bottom: 1rem; }
+
+  .about-stats {
+    margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  }
+  .stat-card {
+    background: var(--ice); border-radius: 18px; padding: 1.4rem 1rem; text-align: center;
+    border: 1px solid var(--glass-border); transition: transform .3s, box-shadow .3s;
+  }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(42,122,191,.15); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--blue-deep); }
+  .stat-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-light); margin-top: .2rem; }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 8rem 6rem;
+    background: linear-gradient(160deg, #f0f7ff 0%, #e6f3ff 100%);
+    position: relative;
+  }
+  .services-header { text-align: center; margin-bottom: 4rem; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+  }
+
+  .service-card {
+    background: var(--white); border-radius: 28px;
+    padding: 2.5rem 2rem; text-align: center;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 24px rgba(42,122,191,.07);
+    transition: all .4s; position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .service-card::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+    opacity: 0; transition: opacity .4s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(42,122,191,.25); }
+  .service-card:hover .svc-icon, .service-card:hover .svc-title, .service-card:hover .svc-desc { color: #fff; }
+  .service-card:hover .svc-price { background: rgba(255,255,255,.2); color:#fff; }
+
+  .svc-icon {
+    font-size: 2.4rem; margin-bottom: 1.2rem; transition: color .4s;
+    position: relative; z-index: 1;
+  }
+  .svc-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400;
+    color: var(--blue-ink); margin-bottom: .8rem; transition: color .4s;
+    position: relative; z-index: 1;
+  }
+  .svc-desc {
+    font-size: .87rem; font-weight: 300; line-height: 1.8; color: var(--text-light);
+    transition: color .4s; position: relative; z-index: 1;
+  }
+  .svc-price {
+    display: inline-block; margin-top: 1.2rem;
+    background: var(--ice); border-radius: 2rem;
+    padding: .4rem 1.2rem; font-size: .78rem; letter-spacing: .1em;
+    color: var(--blue-deep); transition: all .4s;
+    position: relative; z-index: 1;
+  }
+
+  /* ── GALLERY ── */
+  #gallery {
+    padding: 8rem 4rem; background: var(--white);
+  }
+  .gallery-header { text-align: center; margin-bottom: 3.5rem; }
+
+  .gallery-masonry {
+    columns: 3; gap: 1.5rem;
+  }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 1.5rem; border-radius: 20px; overflow: hidden;
+    position: relative; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(42,122,191,.1);
+    transition: transform .4s, box-shadow .4s;
+  }
+  .gallery-item:hover { transform: scale(1.02); box-shadow: 0 16px 40px rgba(42,122,191,.2); }
+  .gallery-item img { width:100%; display:block; transition: transform .6s; }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-overlay {
+    position: absolute; inset:0; opacity:0;
+    background: linear-gradient(to top, rgba(13,58,92,.6), transparent);
+    display: flex; align-items: flex-end; padding: 1.5rem;
+    transition: opacity .4s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-caption { color: #fff; font-size: .85rem; font-weight: 300; letter-spacing: .08em; }
+
+  /* ── PACKAGES ── */
+  #packages {
+    padding: 8rem 6rem;
+    background: var(--blue-ink);
+    position: relative; overflow: hidden;
+  }
+  #packages::before {
+    content:''; position:absolute; top:-200px; right:-200px;
+    width:600px; height:600px; border-radius:50%;
+    background: rgba(106,175,236,.08); pointer-events:none;
+  }
+  .packages-header { text-align:center; margin-bottom:4rem; }
+  .packages-header .section-eyebrow { justify-content: center; }
+  .packages-header .section-eyebrow::before { display:none; }
+  .packages-header .section-title { color:#fff; }
+  .packages-header .section-title em { color: var(--blue-soft); }
+
+  .packages-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+
+  .pkg-card {
+    background: rgba(255,255,255,.06); border-radius: 28px;
+    border: 1px solid rgba(255,255,255,.12); padding: 2.5rem 2rem;
+    transition: all .4s; position: relative; overflow: hidden;
+  }
+  .pkg-card.featured {
+    background: linear-gradient(135deg, rgba(106,175,236,.25), rgba(42,122,191,.2));
+    border-color: var(--blue-mid);
+    transform: scale(1.03);
+  }
+  .pkg-card:hover { border-color: var(--blue-mid); transform: scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+  .pkg-card.featured:hover { transform: scale(1.05); }
+
+  .pkg-badge {
+    display: inline-block; background: var(--blue-mid); color: #fff;
+    font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+    padding: .25rem .8rem; border-radius: 2rem; margin-bottom: .8rem;
+  }
+  .pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #fff; margin-bottom: .5rem; }
+  .pkg-price {
+    font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+    color: var(--blue-soft); margin: 1rem 0;
+    display: flex; align-items: flex-start; gap: .3rem;
+  }
+  .pkg-currency { font-size: 1.4rem; margin-top: .5rem; }
+  .pkg-orig { font-size: .9rem; color: rgba(255,255,255,.4); text-decoration: line-through; margin-left: .5rem; margin-top: 1.2rem; }
+  .pkg-features { list-style: none; margin: 1.5rem 0; }
+  .pkg-features li {
+    font-size: .87rem; font-weight: 300; color: rgba(255,255,255,.75);
+    padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.07);
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .pkg-features li::before { content:'✦'; color: var(--blue-mid); font-size: .6rem; }
+  .pkg-btn {
+    width: 100%; padding: .9rem; border-radius: 3rem; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: .8rem; letter-spacing: .18em;
+    text-transform: uppercase; transition: all .3s; text-decoration: none; display: block; text-align: center;
+  }
+  .pkg-btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); }
+  .pkg-btn-outline:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  .pkg-btn-filled { background: var(--blue-mid); color: #fff; }
+  .pkg-btn-filled:hover { background: var(--blue-deep); box-shadow: 0 8px 24px rgba(42,122,191,.4); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    padding: 8rem 6rem;
+    background: linear-gradient(160deg, #f8fbff, #eaf4ff);
+  }
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+
+  .testi-card {
+    background: var(--white); border-radius: 24px; padding: 2.2rem;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 20px rgba(42,122,191,.07);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(42,122,191,.14); }
+  .testi-stars { color: var(--gold); margin-bottom: 1rem; letter-spacing: .1em; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic;
+    line-height: 1.8; color: var(--blue-ink); margin-bottom: 1.5rem;
+  }
+  .testi-author { display: flex; align-items: center; gap: .8rem; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-soft), var(--blue-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: #fff; font-style: italic;
+  }
+  .testi-name { font-weight: 500; font-size: .9rem; color: var(--text); }
+  .testi-role { font-size: .75rem; color: var(--text-light); }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 8rem 6rem;
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+
+  .contact-info { }
+  .contact-detail {
+    display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 2rem;
+  }
+  .contact-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--ice); border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-label { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-light); margin-bottom: .2rem; }
+  .contact-value { font-size: 1rem; color: var(--text); font-weight: 400; }
+  .contact-value a { color: var(--blue-deep); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  .contact-form-wrap {
+    background: var(--ice); border-radius: 28px; padding: 2.5rem;
+    border: 1px solid var(--glass-border);
+  }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--blue-ink); margin-bottom: 1.8rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-light); display: block; margin-bottom: .4rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: .9rem 1.1rem; border-radius: 12px;
+    border: 1.5px solid var(--glass-border); background: var(--white);
+    font-family: 'Jost', sans-serif; font-size: .9rem; color: var(--text);
+    outline: none; transition: border-color .3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue-mid); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%; padding: 1rem; background: var(--blue-deep); color: #fff;
+    border: none; border-radius: 3rem; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase;
+    transition: all .3s; margin-top: .5rem;
+  }
+  .form-submit:hover { background: var(--blue-ink); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(42,122,191,.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--blue-ink); color: rgba(255,255,255,.65);
+    padding: 4rem 6rem 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-bottom: 2rem;
+  }
+  .footer-brand h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300;
+    color: #fff; margin-bottom: .8rem;
+  }
+  .footer-brand p { font-size: .87rem; line-height: 1.8; }
+  .footer-heading {
+    font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+    color: #fff; margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: .6rem; }
+  .footer-links a { color: rgba(255,255,255,.55); text-decoration: none; font-size: .87rem; transition: color .3s; }
+  .footer-links a:hover { color: var(--blue-soft); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem; transition: all .3s;
+  }
+  .social-link:hover { background: var(--blue-mid); border-color: var(--blue-mid); color: #fff; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(25px);} to{opacity:1;transform:translateY(0);} }
+  @keyframes fadeRight { from{opacity:0;transform:translateX(30px);} to{opacity:1;transform:translateX(0);} }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .8s, transform .8s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    #hero { grid-template-columns: 1fr; padding-top: 90px; text-align: center; }
+    .hero-text { padding: 2rem; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { display: none; }
+
+    #about { grid-template-columns: 1fr; padding: 4rem 2rem; }
+    .about-images { height: 340px; }
+
+    #services { padding: 4rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+
+    #gallery { padding: 4rem 2rem; }
+    .gallery-masonry { columns: 2; }
+
+    #packages { padding: 4rem 2rem; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .pkg-card.featured { transform: scale(1); }
+
+    #testimonials { padding: 4rem 2rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    #contact { grid-template-columns: 1fr; padding: 4rem 2rem; }
+
+    footer { padding: 3rem 2rem 2rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+
+    .about-stats { grid-template-columns: repeat(3,1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-masonry { columns: 1; }
+    .hero-title { font-size: 2.6rem; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lath<span>a</span> Photography</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:6381561367" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-text">
+    <div class="hero-eyebrow">Premium Photography Studio · Ambur</div>
+    <h1 class="hero-title">Every Frame<br>Tells a <em>Story</em></h1>
+    <p class="hero-sub">Where ordinary moments transform into timeless art. Baby shoots, events, and portraits crafted with soul.</p>
+    <div class="hero-actions">
+      <a href="#packages" class="btn-primary">View Packages</a>
+      <a href="#gallery" class="btn-outline">
+        See Gallery
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-frame">
+      <div class="hero-frame-inner"></div>
+      <div class="hero-frame-glass"></div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-icon">📸</div>
+      <div>
+        <div class="badge-label">Est.</div>
+        <div class="badge-value">Since 2024</div>
+      </div>
+    </div>
+    <div class="hero-badge2">
+      <div class="badge2-num">219+</div>
+      <div class="badge2-text">Posts</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span>Baby Photoshoot</span>
+    <span>Events Coverage</span>
+    <span>Portrait Sessions</span>
+    <span>Grand Opening Ceremony</span>
+    <span>Professional Studio</span>
+    <span>Premium Editing</span>
+    <span>Baby Photoshoot</span>
+    <span>Events Coverage</span>
+    <span>Portrait Sessions</span>
+    <span>Grand Opening Ceremony</span>
+    <span>Professional Studio</span>
+    <span>Premium Editing</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-images reveal">
+    <div class="about-img about-img1">
+      <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=500&q=80" alt="Baby photoshoot">
+    </div>
+    <div class="about-img about-img2">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Wedding photography">
+    </div>
+    <div class="about-img about-img3">
+      <img src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?w=200&q=80" alt="Studio">
+    </div>
+  </div>
+
+  <div class="about-content reveal reveal-delay-2">
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="section-title">Crafting <em>Memories</em><br>With Precision</h2>
+    <p class="about-text">At Latha Photography, we believe a photograph is not just an image — it is a feeling frozen in time. Based in Ambur, our studio is dedicated to capturing the purest, most authentic emotions in every frame.</p>
+    <p class="about-text">From your baby's first smile to grand milestone celebrations, we bring artistry, warmth, and technical excellence to every shoot.</p>
+
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">219+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">739+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years Studio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;"><span style="display:none"></span>What We Offer</div>
+    <h2 class="section-title">Our <em>Specialities</em></h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <div class="svc-icon">👶</div>
+      <div class="svc-title">Baby Shoots</div>
+      <p class="svc-desc">Delicate, tender photography sessions capturing every precious expression of your little one.</p>
+      <span class="svc-price">From ₹1500</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="svc-icon">🎊</div>
+      <div class="svc-title">Events</div>
+      <p class="svc-desc">From grand openings to intimate gatherings — professional documentation of every milestone.</p>
+      <span class="svc-price">Custom Quote</span>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="svc-icon">🖼️</div>
+      <div class="svc-title">Portraits</div>
+      <p class="svc-desc">Artistic portrait sessions that reveal the depth and character of your personality.</p>
+      <span class="svc-price">On Request</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;">Portfolio</div>
+    <h2 class="section-title">Frames <em>From Our Lens</em></h2>
+  </div>
+
+  <div class="gallery-masonry">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400&q=80" alt="Baby newborn">
+      <div class="gallery-overlay"><div class="gallery-caption">Newborn Session</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" alt="Wedding moment">
+      <div class="gallery-overlay"><div class="gallery-caption">Wedding Moments</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?w=400&q=80" alt="Portrait">
+      <div class="gallery-overlay"><div class="gallery-caption">Studio Portrait</div></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80" alt="Portrait outdoor">
+      <div class="gallery-overlay"><div class="gallery-caption">Outdoor Shoot</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1543965170-e399ce1c25a6?w=400&q=80" alt="Baby milestone">
+      <div class="gallery-overlay"><div class="gallery-caption">Baby Milestone</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=400&q=80" alt="Event photography">
+      <div class="gallery-overlay"><div class="gallery-caption">Event Coverage</div></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80" alt="Portrait studio">
+      <div class="gallery-overlay"><div class="gallery-caption">Fine Portrait</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&q=80" alt="Couple shoot">
+      <div class="gallery-overlay"><div class="gallery-caption">Couple Session</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&q=80" alt="Celebration">
+      <div class="gallery-overlay"><div class="gallery-caption">Celebration</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="packages-header reveal">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section-title">Our <em>Packages</em></h2>
+    <p style="color:rgba(255,255,255,.55); max-width:480px; margin:.8rem auto 0; font-size:.95rem; line-height:1.8;">Transparent pricing, extraordinary value. Choose a package that tells your story.</p>
+  </div>
+
+  <div class="packages-grid">
+    <div class="pkg-card reveal reveal-delay-1">
+      <div class="pkg-name">Essential</div>
+      <div class="pkg-price"><span class="pkg-currency">₹</span>1500 <span class="pkg-orig">₹2000</span></div>
+      <ul class="pkg-features">
+        <li>1 Theme Baby Photoshoot</li>
+        <li>50 Edited Digital Photos</li>
+        <li>Online Gallery Access</li>
+        <li>1-Hour Session</li>
+        <li>Basic Retouching</li>
+      </ul>
+      <a href="tel:6381561367" class="pkg-btn pkg-btn-outline">Book Session</a>
+    </div>
+
+    <div class="pkg-card featured reveal reveal-delay-2">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Premium</div>
+      <div class="pkg-price"><span class="pkg-currency">₹</span>3000 <span class="pkg-orig">₹5000</span></div>
+      <ul class="pkg-features">
+        <li>3 Theme Baby Photoshoot</li>
+        <li>100+ Edited Digital Photos</li>
+        <li>Online Gallery Access</li>
+        <li>2-Hour Session</li>
+        <li>Advanced Retouching</li>
+        <li>Printed Album (20 pages)</li>
+      </ul>
+      <a href="tel:6381561367" class="pkg-btn pkg-btn-filled">Book Session</a>
+    </div>
+
+    <div class="pkg-card reveal reveal-delay-3">
+      <div class="pkg-name">Luxury</div>
+      <div class="pkg-price"><span class="pkg-currency">₹</span>6000+</div>
+      <ul class="pkg-features">
+        <li>Unlimited Themes</li>
+        <li>200+ Edited Digital Photos</li>
+        <li>Priority Booking</li>
+        <li>Full-Day Coverage</li>
+        <li>Premium Retouching</li>
+        <li>Hardbound Album</li>
+        <li>Framed Print Included</li>
+      </ul>
+      <a href="tel:6381561367" class="pkg-btn pkg-btn-outline">Book Session</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-eyebrow" style="justify-content:center;">Kind Words</div>
+    <h2 class="section-title">What Our <em>Clients Say</em></h2>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The baby shoot exceeded every expectation. Latha captured moments so tender and real — we will treasure these photos forever."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">P</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-role">Baby Photoshoot Client</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Absolutely stunning event photography. Every emotion was caught perfectly. The team was professional and so easy to work with."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="testi-name">Ramesh Kumar</div>
+          <div class="testi-role">Event Photography Client</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The 3-theme baby package was worth every rupee. The props, the lighting, the patience with our baby — everything was perfect."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Anitha Devi</div>
+          <div class="testi-role">Premium Package Client</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Book Your <em>Session</em></h2>
+    <p style="color:var(--text-light); line-height:1.9; margin-bottom:2.5rem; font-weight:300;">
+      Ready to create memories that last a lifetime? Reach out and we'll craft the perfect session for you.
+    </p>
+
+    <div class="contact-detail">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Studio Location</div>
+        <div class="contact-value">Near Green Trends, Apollo Pharmacy Building 1st Floor, Bypass Road, Ambur</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value"><a href="tel:6381561367">6381 561 367</a> · <a href="tel:9843601667">9843 601 667</a></div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:lathastudio1986@gmail.com">lathastudio1986@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📸</div>
+      <div>
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value"><a href="https://instagram.com/latha__photography" target="_blank">@latha__photography</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-wrap reveal reveal-delay-2">
+    <div class="form-title">Send a Message</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your Name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Service Interested In</label>
+      <select>
+        <option>Baby Photoshoot</option>
+        <option>Event Photography</option>
+        <option>Portrait Session</option>
+        <option>Wedding Photography</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell us about your dream shoot..."></textarea>
+    </div>
+    <button class="form-submit" onclick="alert('Thank you! We will contact you within 24 hours.')">Send Message ✦</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>Latha Photography</h3>
+      <p>Where every frame is a masterpiece. Premium photography studio in Ambur crafting timeless memories.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Baby Shoots</a></li>
+        <li><a href="#services">Event Photography</a></li>
+        <li><a href="#services">Portraits</a></li>
+        <li><a href="#packages">Packages</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Studio</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:6381561367">6381 561 367</a></li>
+        <li><a href="tel:9843601667">9843 601 667</a></li>
+        <li><a href="mailto:lathastudio1986@gmail.com">lathastudio1986@gmail.com</a></li>
+        <li>Ambur, Tamil Nadu</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Latha Photography. All rights reserved.</p>
+    <div class="social-links">
+      <a href="https://instagram.com/latha__photography" class="social-link" target="_blank" aria-label="Instagram">𝑖𝑔</a>
+      <a href="https://brand.site/Latha-photography" class="social-link" target="_blank" aria-label="Website">🌐</a>
+      <a href="tel:6381561367" class="social-link" aria-label="Call">☎</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px'; });
+  function animRing() { ringX += (mouseX - ringX) * .12; ringY += (mouseY - ringY) * .12; ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px'; requestAnimationFrame(animRing); }
+  animRing();
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Hamburger (basic)
+  document.getElementById('hamburger').addEventListener('click', function() {
+    const links = document.querySelector('.nav-links');
+    if(links.style.display === 'flex') { links.style.display=''; } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(255,255,255,.97);padding:2rem;gap:1.5rem;z-index:99;backdrop-filter:blur(20px);border-bottom:1px solid #dbeeff;';
+    }
+  });
+</script>
+</body>
+</html>
